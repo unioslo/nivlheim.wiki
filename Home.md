@@ -1,23 +1,23 @@
 # Roadmap
 
-## Improvements
+## 1. Better development environment and continous integration
 
-* Information about client certificates should be stored in the database instead of as files. This will make certificate management easier, and allow the cgi scripts to look up the certificate in use and make decisions (e.g. blacklists).
+- [Build status on commits](https://github.com/usit-gd/nivlheim/issues/5)
+- [The RPM packages must be upgradeable](https://github.com/usit-gd/nivlheim/issues/6)
+- [Find a better place to host the package repo](https://github.com/usit-gd/nivlheim/issues/4)
+- [Also build packages for Debian and compatible OSes](https://github.com/usit-gd/nivlheim/issues/14)
 
-## Compatibility
+## 2. Improvements that tidy things up
 
-* We need configuration and scripts for building Debian (.deb) packages, as well as a place to host them.
+* [Information about client certificates should be stored in the database instead of as files](https://github.com/usit-gd/nivlheim/issues/13)
+* [Automatically prune old files from the database](https://github.com/usit-gd/nivlheim/issues/8)
 
-* There is a Windows version of the client underway. At Uni of Oslo we are using a client written in Powershell. It needs some clean up before it can be released into this project.
+## 3. Make the web interface more useful
 
-## New features
+- [The website should have a main menu](https://github.com/usit-gd/nivlheim/issues/11)
+- [When new machines are approved, you should be able to edit the hostname](https://github.com/usit-gd/nivlheim/issues/10)
+- [Machines that stop reporting must be marked as inactive](https://github.com/usit-gd/nivlheim/issues/9)
+- [The file browser should show older versions and highlight changes between versions](https://github.com/usit-gd/nivlheim/issues/12)
 
-* A Powershell script that can use VMware PowerCLI to extract information from vCenter and feed it into Nivlheim. A working version of this is already in use at the University of Oslo. This way, Nivlheim can know about VMware ESXi hosts, as well as augment its information about machines that are VMs.
-
-* We need a machine readable status page that can be used by monitoring systems to determine the overall health of the system.
-
-## Development environment
-
-* Document how to best set up a local development environment.
-
-* Continuous Integration. A system that automatically builds new RPM packages when there's a new commit to the master branch. We already have a half-automated solution based on Jenkins in place right now, but there is some work needed to make it available to people outside of USIT. This also ties into finding a better place to host the RPM package repository.
+## 4. Add/port functionality from the "legacy" version
+There is a ton of functionality in the legacy version of Nivlheim that is currently in use at the University of Oslo. The plan is to include it in this project, but some of the code should be rewritten or simplified.
