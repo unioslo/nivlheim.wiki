@@ -2,9 +2,10 @@
 
 ## 1. Better development environment and continous integration
 
-- [Build status on commits](https://github.com/usit-gd/nivlheim/issues/5)
-- [The RPM packages must be upgradeable](https://github.com/usit-gd/nivlheim/issues/6)
-- [Find a better place to host the package repo](https://github.com/usit-gd/nivlheim/issues/4)
+- [Find a new CI system for building packages](https://github.com/usit-gd/nivlheim/issues/16)
+- [Set build status on commits](https://github.com/usit-gd/nivlheim/issues/5)
+- [The packages must be upgradeable](https://github.com/usit-gd/nivlheim/issues/6)
+- [Find a better place to host the package repository](https://github.com/usit-gd/nivlheim/issues/4)
 - [Also build packages for Debian and compatible OSes](https://github.com/usit-gd/nivlheim/issues/14)
 
 ## 2. Improvements that tidy things up
