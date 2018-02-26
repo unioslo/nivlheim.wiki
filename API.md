@@ -143,6 +143,119 @@ Error codes: http 404 (not found) if no host fits the criteria.
 
 </details>
 
+### `hostlist`
+
+Generate a list of hosts that fit certain criteria and specify which metadata fields you want in the list.
+
+Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`,
+`kernel`, `vendor`, `model`, `serialNo`, `certfp`,
+`clientVersion`
+
+Parameters: Any from the "available fields" list.
+
+- Wildcards: You can use `*` as a wildcard.  
+`os=Fedora*`
+
+Operators:
+- Equals: `hostname=myhost.mydomain.com`
+- Not equals: `vendor!=Dell*`
+- Less/more: `kernel<4.14`  
+`hostname>a&hostname<b`
+
+Sorting:
+- Ascending: `sort=hostname`
+- Descending: `rsort=lastseen`
+
+Lastseen relative time:
+- `lastseen<2h`  seen less that 2 hours ago
+- `lastseen>5m`  last seen earlier than 5 minutes ago  
+s = seconds, m = minutes, h = hours, d = days
+
+Limit the number of results:
+- `limit=10` 
+
+Jump to an offset in the result list (only makes sense if you also specify a sort order):
+- `offset=20`
+
+##### Examples
+- List all hosts with names that start with "mech":  
+`/api/v0/hostlist?fields=hostname&hostname=mech*`
+- Get a list of the last 10 hosts that reported in:  
+`/api/v0/hostlist?fields=hostname,certfp,lastseen&rsort=lastseen&limit=10`
+- List all hosts that we haven't heard from in 3 hours:  
+`/api/v0/hostlist?fields=hostname,ipAddress,lastseen&lastseen>3h`
+
+<details><summary>Example response data:</summary>
+
+    [
+        {
+            "ipAddress": "123.123.123.123",
+            "hostname": "bottleneck.example.no"
+        },
+        {
+            "124.124.124.124",
+            "hostname": "other.example.no"
+        }
+    ]
+
+</details>
+
+### `searchpage`
+
+Search files for content and return one page of hits.  
+:information_source: This function is tailored to be used in a GUI. Another search function tailored to script use will be published later.
+
+Available fields: You don't need to specify return fields for this function
+
+Parameters:
+- `q`: Text phrase to search for
+- `page`: Which page number you want from all the results
+- `hitsPerPage`: Page size, i.e. number of hits on one page
+- `excerpt`: The length of the text excerpt that is taken from the content around each hit
+
+##### Example
+
+`/api/v0/searchpage?q=Apples+and+oranges&page=1&excerpt=80&hitsPerPage=10`
+
+<details><summary>Example response data (the query here was "27")</summary>
+
+    {
+        "query": "27",
+        "numberOfHits": 3,
+        "page": 1,
+        "hits": [
+            {
+                "fileId": 123,
+                "filename": "/etc/redhat-release",
+                "isCommand": false,
+                "excerpt": "Fedora release <em>27</em> (Twenty Seven)",
+                "hostname": "flyndre",
+                "certfp": "ABCD1234ABCD1234ABCD1234",
+                "displayNumber": 1
+            },
+            {
+                "fileId": 456,
+                "filename": "/bin/uname -a",
+                "isCommand": true,
+                "excerpt": "yndre 4.14.14-300.fc<em>27</em>.x86_64 #1 SMP Fri J",
+                "hostname": "flyndre",
+                "certfp": "DEFE3232DEFE3232DEFE3232",
+                "displayNumber": 2
+            },
+            {
+                "fileId": 789,
+                "filename": "/usr/sbin/dmidecode -t system",
+                "isCommand": true,
+                "excerpt": "0x0100, DMI type 1, <em>27</em bytes System Inform",
+                "hostname": "flyndre",
+                "certfp": "DCBA4321DCBA4321DCBA4321",
+                "displayNumber": 3
+            }
+        ]
+    }
+
+</details>
+
 ## API conventions
 ### Versioning
 The API is versioned. The version is in the url: `/api/v0`.
