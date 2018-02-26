@@ -15,7 +15,7 @@
 ## 3. Make the web interface more useful
 
 - [The website should have a main menu](https://github.com/usit-gd/nivlheim/issues/11)
-- [When new machines are approved, you should be able to edit the hostname](https://github.com/usit-gd/nivlheim/issues/10)
+- :white_check_mark: [When new machines are approved, you should be able to edit the hostname](https://github.com/usit-gd/nivlheim/issues/10)
 - [Machines that stop reporting must be marked as inactive](https://github.com/usit-gd/nivlheim/issues/9)
 - [The file browser should show older versions and highlight changes between versions](https://github.com/usit-gd/nivlheim/issues/12)
 
