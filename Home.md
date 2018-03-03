@@ -1,23 +1,16 @@
 # Roadmap
 
-## 1. Better development environment and continous integration
+## 1. Milestone [#1 "Firehose"](https://github.com/usit-gd/nivlheim/milestone/1)
 
-- :white_check_mark: [Find a new CI system for building packages](https://github.com/usit-gd/nivlheim/issues/16)
-- :white_check_mark: [Set build status on commits](https://github.com/usit-gd/nivlheim/issues/5)
-- [The packages must be upgradeable](https://github.com/usit-gd/nivlheim/issues/6)
-- :white_check_mark: [Find a better place to host the package repository](https://github.com/usit-gd/nivlheim/issues/4)
+Make the software ready for a period of testing with real-time production data. See how the software performs under a realistic load. Since no authentication is in place yet, the test will be performed in a closed environment at [USIT](http://www.usit.uio.no/english/). No doubt testing the software with loads of data will lead to optimizations and adjustments.
 
-## 2. Improvements that tidy things up
+## 2. Milestone [#2 Public beta](https://github.com/usit-gd/nivlheim/milestone/2)
 
-* [Information about client certificates should be stored in the database instead of as files](https://github.com/usit-gd/nivlheim/issues/13)
-* [Automatically prune old files from the database](https://github.com/usit-gd/nivlheim/issues/8)
+Open up the testing environment to the public, at least to employees at [USIT](http://www.usit.uio.no/english/). Authentication and authorization will be in place. Access to the system during the beta test phase will have to be restricted based on current [USIT](http://www.usit.uio.no/english/) policies and organizational hierarchy.
 
-## 3. Make the web interface more useful
+Beta testing will provide plenty of opportunity to present new features and get feedback from users, as well as further experience on how the system (especially the API and website) performs under realistic conditions.
 
-- [The website should have a main menu](https://github.com/usit-gd/nivlheim/issues/11)
-- :white_check_mark: [When new machines are approved, you should be able to edit the hostname](https://github.com/usit-gd/nivlheim/issues/10)
-- [Machines that stop reporting must be marked as inactive](https://github.com/usit-gd/nivlheim/issues/9)
-- [The file browser should show older versions and highlight changes between versions](https://github.com/usit-gd/nivlheim/issues/12)
+## 3. Milestone [#3 Production ready](https://github.com/usit-gd/nivlheim/milestone/3)
 
-## 4. Add/port functionality from the "legacy" version
-There is a ton of functionality in the legacy version of Nivlheim that is currently in use at the University of Oslo. The plan is to include it in this project, but some of the code should be rewritten or simplified.
+This last leg of development is about making the software stable and secure enough to run in production.
+It also involves making the rest of the necessary features to be able to replace the previous version currently running at USIT.
