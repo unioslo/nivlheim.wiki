@@ -16,47 +16,6 @@ When new major versions of the software are released, old API versions will be s
 
 ## API functions
 
-### `awaitingApproval` 
-
-Retrieve the list of machines that are waiting to get manually approved to receive their first certificate.
-
-Available fields: `ipAddress`, `reverseDns`, `hostname`, `approvalId`, `received`
-
-Parameters: none
-
-Example:
-`/api/v0/awaitingApproval?fields=ipAddress,reverseDns,hostname,approvalId,received`
-
-<details><summary>Example response data</summary>
-
-    {
-        "awaitingApproval": [
-            {
-                "approvalId": 1,
-                "ipAddress": "127.0.0.1",
-                "reverseDns": "localhost",
-                "hostname": "somehost.local",
-                "received": "2018-02-13T08:18:08+01:00"
-            },
-            {
-                "approvalId": 2,
-                "ipAddress": "129.240.202.63",
-                "reverseDns": "callisto.uio.no",
-                "hostname": "somethingelse.local",
-                "received": "2018-02-13T08:18:08+01:00"
-            }
-        ]
-    }
-
-</details>
-
-##### Approve / reject
-* Approve a machine: 
-`PUT /api/v0/awaitingApproval/<approvalId>?hostname=<hostname>`
-
-* Reject a machine: 
-`DELETE /api/v0/awaitingApproval/<approvalId>`
-
 ### `file`
 
 Retrieve file contents and metadata.
@@ -172,6 +131,9 @@ Parameters: Any from the "available fields" list.
 - Wildcards: You can use `*` as a wildcard.  
 `os=Fedora*`
 
+- Multiple values (logical OR), comma-separated:
+`os=Debian+8,Debian+9`
+
 Operators:
 - Equals: `hostname=myhost.mydomain.com`
 - Not equals: `vendor!=Dell*`
@@ -180,7 +142,7 @@ Operators:
 
 Sorting:
 - Ascending: `sort=hostname`
-- Descending: `rsort=lastseen`
+- Descending: `sort=-lastseen` (notice the minus sign)
 
 Lastseen relative time:
 - `lastseen<2h`  seen less that 2 hours ago
@@ -216,6 +178,23 @@ Jump to an offset in the result list (only makes sense if you also specify a sor
 
 </details>
 
+
+#### Group and count
+
+`/api/v0/hostlist?group=os`
+
+<details><summary>Example response data:</summary>
+
+    {
+        "Fedora 26": 27,
+        "Fedora 27": 78,
+        "Windows 2008 R2": 51,
+        "Windows 2012": 11,
+        "macOS 10.13": 62
+    }
+
+</details>
+
 ### `searchpage`
 
 Search files for content and return one page of hits.  
@@ -226,12 +205,11 @@ Available fields: You don't need to specify return fields for this function
 Parameters:
 - `q`: Text phrase to search for
 - `page`: Which page number you want from all the results
-- `hitsPerPage`: Page size, i.e. number of hits on one page
-- `excerpt`: The length of the text excerpt that is taken from the content around each hit
+- `hitsPerPage`: Page size, i.e. number of hits per page
 
 ##### Example
 
-`/api/v0/searchpage?q=Apples+and+oranges&page=1&excerpt=80&hitsPerPage=10`
+`/api/v0/searchpage?q=Apples+and+oranges&page=1&hitsPerPage=10`
 
 <details><summary>Example response data (the query here was "27")</summary>
 
@@ -239,6 +217,7 @@ Parameters:
         "query": "27",
         "numberOfHits": 3,
         "page": 1,
+        "maxPage": 1,
         "hits": [
             {
                 "fileId": 123,
@@ -289,7 +268,62 @@ Parameters: none
     {
         "filesLastHour": 325,
         "numberOfMachines": 11,
-        "reportingPercentage": 94
+        "reportingPercentage": 94,
+        "parseQueueSize": 52,
+        "taskQueueSize": 17,
+        "failingTasks": 0,
+        "ageOfNewestFile": 3.45678,
+        "throughputPerSecond": 137,
+        "lastExecutionTime": {
+            "handleDNSchangesJob": 5.6169376,
+            "parseFilesJob": 0.00103298,
+            "pruneOldFilesJob": 77.20923,
+            "scanQueueDirJob": 0.003824931
+        },
+        "errors": {
+            "pruneOldFilesJob": "read unix @-\u003e/var/run/postgresql/.s.PGSQL.5432: read: connection reset by peer"
+        }
     }
 
 </details>
+
+### `awaitingApproval` 
+
+Retrieve the list of machines that are waiting to get manually approved to receive their first certificate.
+
+Available fields: `ipAddress`, `reverseDns`, `hostname`, `approvalId`, `received`
+
+Parameters: none
+
+Example:
+`/api/v0/awaitingApproval?fields=ipAddress,reverseDns,hostname,approvalId,received`
+
+<details><summary>Example response data</summary>
+
+    {
+        "awaitingApproval": [
+            {
+                "approvalId": 1,
+                "ipAddress": "127.0.0.1",
+                "reverseDns": "localhost",
+                "hostname": "somehost.local",
+                "received": "2018-02-13T08:18:08+01:00"
+            },
+            {
+                "approvalId": 2,
+                "ipAddress": "129.240.202.63",
+                "reverseDns": "callisto.uio.no",
+                "hostname": "somethingelse.local",
+                "received": "2018-02-13T08:18:08+01:00"
+            }
+        ]
+    }
+
+</details>
+
+##### Approve / reject
+* Approve a machine: 
+`PUT /api/v0/awaitingApproval/<approvalId>?hostname=<hostname>`
+
+* Reject a machine: 
+`DELETE /api/v0/awaitingApproval/<approvalId>`
