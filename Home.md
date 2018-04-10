@@ -1,6 +1,6 @@
 # Roadmap
 
-## 1. Milestone [#1 "Firehose"](https://github.com/usit-gd/nivlheim/milestone/1)
+## 1. Milestone [#1 "Firehose"](https://github.com/usit-gd/nivlheim/milestone/1) :heavy_check_mark: _Done!_
 
 Make the software ready for a period of testing with real-time production data. See how the software performs under a realistic load. Since no authentication is in place yet, the test will be performed in a closed environment at [USIT](http://www.usit.uio.no/english/). No doubt testing the software with loads of data will lead to optimizations and adjustments.
 
