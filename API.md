@@ -239,19 +239,19 @@ Jump to an offset in the result list (only makes sense if you also specify a sor
 
 ### `searchpage`
 
-Search files for content and return one page of hits.  
-:information_source: This function is tailored to be used in a GUI. Another search function tailored to script use will be published later.
+Search files for content and return one page of hits, or all hits.
 
 Available fields: You don't need to specify return fields for this function
 
 Parameters:
 - `q`: Text phrase to search for
-- `page`: Which page number you want from all the results
-- `hitsPerPage`: Page size, i.e. number of hits per page
+- `page`: Which page number you want from all the results (default: 1)
+- `hitsPerPage`: Page size, i.e. number of hits per page (default: 10)
 
 ##### Example
 
-`/api/v0/searchpage?q=Apples+and+oranges&page=1&hitsPerPage=10`
+- `/api/v0/searchpage?q=Apples+and+oranges&page=1&hitsPerPage=10`
+- `/api/v0/searchpage?q=enterprise&hitsPerPage=all` (returns all results)
 
 <details><summary>Example response data (the query here was "27")</summary>
 
