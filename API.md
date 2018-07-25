@@ -1,11 +1,14 @@
 ## API conventions
 ### Versioning
-The API is versioned. The version is in the url: `/api/v0`.
-[For other suggestions, read this.](https://www.troyhunt.com/your-api-versioning-is-wrong-which-is/)
+The API is versioned. The version is in the url: `/api/v1`.
+[Here's an article about different ways to do API versioning.](https://www.troyhunt.com/your-api-versioning-is-wrong-which-is/)
 
 A consequence of [Semantic Versioning](http://semver.org) is that the API is defined to be backwards compatible for anything but major version increments. Therefore, we only need to include the major version number in the API url.
 
-When new major versions of the software are released, old API versions will be supported for a while, allowing clients time to migrate to new versions.
+When a new major version of the software is released, the old API can still be available through its old endpoint:  
+`/api/v1`   
+`/api/v2`   
+The goal is to support old API versions for a while, allowing users time to migrate to new versions.
 
 ### Principles
 
@@ -23,6 +26,8 @@ Retrieve file contents and metadata.
 Available fields: `fileId`, `filename`, `isCommand`, `lastModified`, `received`, `content`, `certfp`, `hostname`, `versions`
 
 Parameters: Either a `fileId` or a combination of `filename` and (`hostname` or `certfp`).
+You can also add "format=raw" to retrieve just the file content (as text/plain),
+as opposed to a JSON data structure.
 
 Error codes: http 404 (Not Found) if no file fits the criteria.
 
@@ -56,6 +61,43 @@ Error codes: http 404 (Not Found) if no file fits the criteria.
             }
         ]
     }
+
+</details>
+
+##### Retrieve just the contents:  
+- `/api/v0/file?fileId=41621&format=raw`
+- `/api/v0/file?hostname=bn.example.no&filename=/usr/bin/lscpu&format=raw`
+
+<details><summary>Example response data</summary>
+
+	HTTP/1.1 200 OK
+	Content-Type: text/plain; charset=utf-8
+	Date: Wed, 25 Jul 2018 14:00:26 GMT
+	Content-Length: 693
+
+	Architecture:          x86_64
+	CPU op-mode(s):        32-bit, 64-bit
+	Byte Order:            Little Endian
+	CPU(s):                2
+	On-line CPU(s) list:   0,1
+	Thread(s) per core:    1
+	Core(s) per socket:    1
+	Socket(s):             2
+	NUMA node(s):          1
+	Vendor ID:             GenuineIntel
+	CPU family:            6
+	Model:                 37
+	Model name:            Intel(R) Xeon(R) CPU E7- 2850  @ 2.00GHz
+	Stepping:              1
+	CPU MHz:               1995.000
+	BogoMIPS:              3990.00
+	Hypervisor vendor:     VMware
+	Virtualization type:   full
+	L1d cache:             32K
+	L1i cache:             32K
+	L2 cache:              256K
+	L3 cache:              24576K
+	NUMA node0 CPU(s):     0,1
 
 </details>
 
@@ -159,7 +201,7 @@ Jump to an offset in the result list (only makes sense if you also specify a sor
 - List all hosts with names that start with "mech":  
 `/api/v0/hostlist?fields=hostname&hostname=mech*`
 - Get a list of the last 10 hosts that reported in:  
-`/api/v0/hostlist?fields=hostname,certfp,lastseen&rsort=lastseen&limit=10`
+`/api/v0/hostlist?fields=hostname,certfp,lastseen&sort=-lastseen&limit=10`
 - List all hosts that we haven't heard from in 3 hours:  
 `/api/v0/hostlist?fields=hostname,ipAddress,lastseen&lastseen>3h`
 
@@ -268,6 +310,7 @@ Parameters: none
     {
         "filesLastHour": 325,
         "numberOfMachines": 11,
+        "numberOfFiles": 135,
         "reportingPercentage": 94,
         "parseQueueSize": 52,
         "taskQueueSize": 17,
