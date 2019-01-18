@@ -1,7 +1,7 @@
 ## API conventions
 ### Versioning
-The API is versioned. The version is in the url: `/api/v1`.
-[Here's an article about different ways to do API versioning.](https://www.troyhunt.com/your-api-versioning-is-wrong-which-is/)
+The API is versioned. The version is in the url: `/api/v1`.  
+(We are aware that there's some debate about the "right way" to do API versioning, [here's an article that discusses different methods.](https://www.troyhunt.com/your-api-versioning-is-wrong-which-is/))
 
 A consequence of [Semantic Versioning](http://semver.org) is that the API is defined to be backwards compatible for anything but major version increments. Therefore, we only need to include the major version number in the API url.
 
@@ -37,12 +37,12 @@ as opposed to a JSON data structure.
 Error codes: http 404 (Not Found) if no file fits the criteria.
 
 ##### Examples
-* Retrieve the contents for the latest (newest) version of a file:  
-  - `/api/v0/file?filename=/usr/sbin/dmidecode+-t+system&hostname=myhost.uio.no&fields=...`  
-  - `/api/v0/file?filename=/etc/fedora-release&certfp=04E42F1F081827DA539FBEB961FAC952929C5ADA&fields=...`
+* Retrieve details for the latest (newest) version of a file:  
+  - `/api/v0/file?filename=/usr/sbin/dmidecode+-t+system&hostname=myhost.uio.no&fields=lastModified,content`  
+  - `/api/v0/file?filename=/etc/fedora-release&certfp=04E42F1F081827DA539FBEB961FAC952929C5ADA&fields=fileId,content`
 
-* Retrieve the contents for a specific version of a file:  
-`/api/v0/file?fileid=1234&fields=...`
+* Retrieve details for a specific version of a file (use the fileId parameter):  
+`/api/v0/file?fileId=1234&fields=hostname,filename,content`
 
 <details><summary>Example response data</summary>
 
@@ -69,7 +69,7 @@ Error codes: http 404 (Not Found) if no file fits the criteria.
 
 </details>
 
-##### Retrieve just the contents:  
+##### Retrieve just the contents, as text/plain (no JSON)
 - `/api/v0/file?fileId=41621&format=raw`
 - `/api/v0/file?hostname=bn.example.no&filename=/usr/bin/lscpu&format=raw`
 
@@ -192,8 +192,8 @@ Sorting:
 - Descending: `sort=-lastseen` (notice the minus sign)
 
 Lastseen relative time:
-- `lastseen<2h`  seen less that 2 hours ago
-- `lastseen>5m`  last seen earlier than 5 minutes ago  
+- `lastseen<2h`  last seen less that 2 hours ago
+- `lastseen>5m`  last seen more than 5 minutes ago  
 s = seconds, m = minutes, h = hours, d = days
 
 Limit the number of results:
