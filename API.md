@@ -18,6 +18,11 @@ The goal is to support old API versions for a while, allowing users time to migr
 - The API returns data in JSON format
 
 ## API functions
+* [file](#file)
+* [host](#host)
+* [hostlist](#hostlist)
+* [searchpage](#searchpage)
+* [status](#status)
 
 ### `file`
 
