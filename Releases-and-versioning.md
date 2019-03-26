@@ -1,10 +1,9 @@
 ## How this project does releases and versioning
 
-The version number for a release is defined in only once place: The release tag on Github.
-Packages built after a release will automatically be named according to the tag.
-Additionally, a file containing the version number will automatically be added to all packages and installed, so that scripts can read it and report the correct version.
+The version number for a release is defined in the file ```rpm/nivlheim.spec```. That's the only place so far. When packages are built they will automatically get this version number. Branches other than master will have the branch name as a suffix to the version number.
+On a server installation, the file ```/var/www/html/version.txt``` contains the version number.
 
-This means that all parts of the software will be released at the same time and have the same version number. The version number will be the same for all platforms.
+All parts of the software (client, server) will be released at the same time and have the same version number. The version number will be the same for all platforms.
 
 This project uses [Semantic Versioning](http://semver.org/).
 In short, this means that given a version number MAJOR.MINOR.PATCH, the:
