@@ -41,7 +41,6 @@ Example:
 * Reject a machine: 
 `DELETE /api/v0/awaitingApproval/<approvalId>`
 
-### `settings`
 ### `settings/customfields`
 ### `settings/ipranges`
 ### `keys`
