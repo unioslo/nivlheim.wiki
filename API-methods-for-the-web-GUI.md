@@ -41,6 +41,12 @@ Example:
 * Reject a machine: 
 `DELETE /api/v0/awaitingApproval/<approvalId>`
 
+##### Pre-approve
+```
+POST /api/v0/awaitingApproval
+hostname=foo.example.com&ipAddress=1.2.3.4
+``` 
+
 ### `settings/customfields`
 ### `settings/ipranges`
 ### `keys`
