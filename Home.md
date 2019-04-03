@@ -10,7 +10,7 @@ Open up the testing environment to the public, at least to employees at [USIT](h
 
 Beta testing will provide plenty of opportunity to present new features and get feedback from users, as well as to get further experience on how the system (especially the API and website) performs under realistic conditions.
 
-## 3. Milestone [#3 Production ready](https://github.com/usit-gd/nivlheim/milestone/3)
+## 3. Milestone [#3 Production ready](https://github.com/usit-gd/nivlheim/milestone/3) :heavy_check_mark: _Done!_
 
 This last leg of development is about making the software stable and secure enough to run in production.
 It also involves making the rest of the necessary features to be able to replace the previous version currently running at USIT.
