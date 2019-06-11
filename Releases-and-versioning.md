@@ -1,7 +1,7 @@
 ## How this project does releases and versioning
 
-The version number for a release is defined in the file ```rpm/nivlheim.spec```. That's the only place so far. When packages are built they will automatically get this version number. Branches other than master will have the branch name as a suffix to the version number.
-On a server installation, the file ```/var/www/html/version.txt``` contains the version number.
+The version number for a release is defined in the file ```rpm/nivlheim.spec```. When packages are built they will automatically get this version number. Branches other than master will have the branch name as a suffix to the version number.
+On a server installation, the file ```/var/www/html/version.txt``` contains the version number. Additionally, the system service has the version number compiled into it and you can query it using the `status` API call.
 
 All parts of the software (client, server) will be released at the same time and have the same version number. The version number will be the same for all platforms.
 
