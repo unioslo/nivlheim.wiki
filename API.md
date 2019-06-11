@@ -22,6 +22,7 @@ The goal is to support old API versions for a while, allowing users time to migr
 * [host](#host)
 * [hostlist](#hostlist)
 * [searchpage](#searchpage)
+* [grep](#grep)
 * [status](#status)
 
 ### `file`
@@ -295,6 +296,30 @@ Parameters:
             }
         ]
     }
+
+</details>
+
+### `grep`
+
+Searches all files and prints matching lines.
+
+Available fields: You don't need to specify return fields for this function
+
+Parameters:
+- `q`: Text phrase to search for
+- `limit`: (optional) Limit the number of returned lines
+
+Returns:
+Colon-separated lines of result, on the format hostname:filename:line
+
+##### Example
+
+- `/api/v0/grep?q=wheel`
+
+<details><summary>Example response data</summary>
+
+    log-receiver-test01.uio.no:/etc/sudoers:## allows people in group wheel to run all commands
+    log-receiver-test01.uio.no:/etc/sudoers:%wheel  all=(all)       all
 
 </details>
 
