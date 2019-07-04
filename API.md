@@ -111,17 +111,17 @@ Error codes: http 404 (Not Found) if no file fits the criteria.
 
 Retrieve metadata and/or a file list for a given host machine.
 
-Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`,
+Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`,
 `kernel`, `vendor`, `model`, `serialNo`, `certfp`,
 `clientVersion`, `files`, `support`
 
-Parameters: Either `hostname` or `certfp`.
+Parameters: Append either the `hostname` or `certfp` to the url path
 
 Error codes: http 404 (not found) if no host fits the criteria.
 
 ##### Examples
 - List the files on a host, and also some details:  
-`/api/v0/host?hostname=bottleneck.example.no&fields=files,lastseen,kernel`
+`/api/v0/host/bottleneck.example.no?fields=files,lastseen,kernel`
 
 <details><summary>Example response data (all fields included):</summary>
 
@@ -131,6 +131,7 @@ Error codes: http 404 (not found) if no host fits the criteria.
         "lastseen": "2018-02-08T11:22:33+01",
         "os": "Fedora 27",
         "osEdition": "Workstation",
+        "osFamily": "Linux",
         "kernel": "4.14.16-300.fc27.x86_64",
         "vendor": "Dell Inc.",
         "model": "OptiPlex 7010",
@@ -170,7 +171,7 @@ Error codes: http 404 (not found) if no host fits the criteria.
 
 Generate a list of hosts that fit certain criteria and specify which metadata fields you want in the list.
 
-Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`,
+Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`,
 `kernel`, `vendor`, `model`, `serialNo`, `certfp`,
 `clientVersion`
 
