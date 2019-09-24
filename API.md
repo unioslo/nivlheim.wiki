@@ -29,7 +29,7 @@ The goal is to support old API versions for a while, allowing users time to migr
 
 Retrieve file contents and metadata.
 
-Available fields: `fileId`, `filename`, `isCommand`, `lastModified`, `received`, `content`, `certfp`, `hostname`, `versions`
+Available fields: `fileId`, `filename`, `isCommand`, `lastModified`, `received`, `content`, `certfp`, `hostname`, `versions`, `isNewestVersion`, `isDeleted`
 
 Parameters: Either a `fileId` or a combination of `filename` and (`hostname` or `certfp`).
 You can also add "format=raw" to retrieve just the file content (as text/plain),
