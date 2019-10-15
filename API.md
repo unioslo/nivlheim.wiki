@@ -21,7 +21,7 @@ The goal is to support old API versions for a while, allowing users time to migr
 * [file](#file)
 * [host](#host)
 * [hostlist](#hostlist)
-* [searchpage](#searchpage)
+* [search](#search)
 * [grep](#grep)
 * [status](#status)
 
@@ -244,61 +244,40 @@ Jump to an offset in the result list (only makes sense if you also specify a sor
 
 </details>
 
-### `searchpage`
+### `search`
 
-Search files for content and return one page of hits, or all hits.
-
-Available fields: You don't need to specify return fields for this function
+Search files for content and return the hits.
 
 Parameters:
 - `q`: Text phrase to search for
-- `page`: Which page number you want from all the results (default: 1)
-- `hitsPerPage`: Page size, i.e. number of hits per page (default: 10)
+- `filename`: Optional. Restrict the search to files with this name.
+- `fields`: A comma-separated list of which fields to return per hit.
+
+Available fields: `filename`, `fileID`, `content`, `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`, `kernel`, `vendor`, `model`, `serialNo`, `certfp`, `clientVersion` + any defined custom fields
 
 ##### Example
 
-- `/api/v0/searchpage?q=Apples+and+oranges&page=1&hitsPerPage=10`
-- `/api/v0/searchpage?q=enterprise&hitsPerPage=all` (returns all results)
+- `/api/v0/search?q=Maipo&filename=/etc/redhat-release&fields=hostname,ipAddress,content`
 
-<details><summary>Example response data (the query here was "27")</summary>
+<details><summary>Example response data for this search</summary>
 
-    {
-        "query": "27",
-        "numberOfHits": 3,
-        "page": 1,
-        "maxPage": 1,
-        "hits": [
-            {
-                "fileId": 123,
-                "filename": "/etc/redhat-release",
-                "isCommand": false,
-                "excerpt": "Fedora release <em>27</em> (Twenty Seven)",
-                "hostname": "flyndre",
-                "certfp": "ABCD1234ABCD1234ABCD1234",
-                "displayNumber": 1
-            },
-            {
-                "fileId": 456,
-                "filename": "/bin/uname -a",
-                "isCommand": true,
-                "excerpt": "yndre 4.14.14-300.fc<em>27</em>.x86_64 #1 SMP Fri J",
-                "hostname": "flyndre",
-                "certfp": "DEFE3232DEFE3232DEFE3232",
-                "displayNumber": 2
-            },
-            {
-                "fileId": 789,
-                "filename": "/usr/sbin/dmidecode -t system",
-                "isCommand": true,
-                "excerpt": "0x0100, DMI type 1, <em>27</em bytes System Inform",
-                "hostname": "flyndre",
-                "certfp": "DCBA4321DCBA4321DCBA4321",
-                "displayNumber": 3
-            }
-        ]
-    }
+    [
+        {
+            "content": "Red Hat Enterprise Linux Workstation release 7.7 (Maipo)\n",
+            "hostname": "tristan.example.com",
+            "ipAddress": "110.120.130.140"
+        },
+        {
+            "content": "Red Hat Enterprise Linux Server release 7.7 (Maipo)\n",
+            "hostname": "isolde.example.com",
+            "ipAddress": "150.160.170.180"
+        }
+    ]
 
 </details>
+
+##### Noteworthy http status codes
+* `503 Service Unavailable` - The API will return this status code if the server process has recently (re)started and is loading data into memory. In that case, clients should look at the returned http header `Retry-After` and delay this many seconds before trying again.
 
 ### `grep`
 
@@ -308,6 +287,7 @@ Available fields: You don't need to specify return fields for this function
 
 Parameters:
 - `q`: Text phrase to search for
+- `filename`: Optional. Restrict the search to files with this name.
 - `limit`: (optional) Limit the number of returned lines
 
 Returns:
@@ -323,6 +303,9 @@ Colon-separated lines of result, on the format hostname:filename:line
     log-receiver-test01.uio.no:/etc/sudoers:%wheel  all=(all)       all
 
 </details>
+
+##### Noteworthy http status codes
+* `503 Service Unavailable` - The API will return this status code if the server process has recently (re)started and is loading data into memory. In that case, clients should look at the returned http header `Retry-After` and delay this many seconds before trying again.
 
 ### `status`
 
