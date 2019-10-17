@@ -230,17 +230,24 @@ Jump to an offset in the result list (only makes sense if you also specify a sor
 
 #### Group and count
 
-`/api/v0/hostlist?group=os`
+`/api/v0/hostlist?fields=os&count=1`
 
 <details><summary>Example response data:</summary>
 
-    {
-        "Fedora 26": 27,
-        "Fedora 27": 78,
-        "Windows 2008 R2": 51,
-        "Windows 2012": 11,
-        "macOS 10.13": 62
-    }
+    [
+        {
+            "os": "Fedora 30",
+            "count": 5
+        },
+        {
+            "os": "Windows 2016",
+            "count": 11
+        },
+        {
+            "os": "macOS 10.13",
+            "count": 62
+        }
+    ]
 
 </details>
 
