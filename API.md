@@ -17,6 +17,17 @@ The goal is to support old API versions for a while, allowing users time to migr
 - The server is stateless as far as the API is concerned
 - The API returns data in JSON format
 
+### Authentication
+
+Use the http header [`Authorization`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization).  
+```
+Authorization: <type> <credentials>
+```
+Use "APIKEY" as the type, and your key as credentials.
+
+Here's an example, using curl:  
+`curl -sSH "Authorization: APIKEY j3ZCWOzJA2vFmO6OhpdEIxYX3ZZR0FGi" "https://nivlheim02.uio.no/api/v2/..."`
+
 ## API functions
 * [file](#file)
 * [host](#host)
