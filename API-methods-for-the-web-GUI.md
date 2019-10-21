@@ -13,8 +13,8 @@ Parameters:
 
 ##### Example
 
-- `/api/v0/searchpage?q=Apples+and+oranges&page=1&hitsPerPage=10`
-- `/api/v0/searchpage?q=enterprise&hitsPerPage=all` (returns all results)
+- `/api/v2/searchpage?q=Apples+and+oranges&page=1&hitsPerPage=10`
+- `/api/v2/searchpage?q=enterprise&hitsPerPage=all` (returns all results)
 
 <details><summary>Example response data (the query here was "27")</summary>
 
@@ -65,7 +65,7 @@ Available fields: `ipAddress`, `reverseDns`, `hostname`, `approvalId`, `received
 Parameters: none
 
 Example:
-`/api/v0/manualApproval?fields=ipAddress,reverseDns,hostname,approvalId,received,approved`
+`/api/v2/manualApproval?fields=ipAddress,reverseDns,hostname,approvalId,received,approved`
 
 <details><summary>Example response data</summary>
 
@@ -95,19 +95,19 @@ Example:
 ##### Approve / reject
 * Approve a machine: 
 ```
-PATCH /api/v0/manualApproval/<approvalId>
+PATCH /api/v2/manualApproval/<approvalId>
 hostname=<hostname>&approved=true
 ```
 
 * Reject a machine: 
 ```
-PATCH /api/v0/manualApproval/<approvalId>
+PATCH /api/v2/manualApproval/<approvalId>
 approved=false
 ```
 
 ##### Pre-approve
 ```
-POST /api/v0/manualApproval
+POST /api/v2/manualApproval
 hostname=foo.example.com&ipAddress=1.2.3.4&approved=true
 ``` 
 
