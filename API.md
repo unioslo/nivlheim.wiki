@@ -39,11 +39,11 @@ Error codes: http 404 (Not Found) if no file fits the criteria.
 
 ##### Examples
 * Retrieve details for the latest (newest) version of a file:  
-  - `/api/v0/file?filename=/usr/sbin/dmidecode+-t+system&hostname=myhost.uio.no&fields=lastModified,content`  
-  - `/api/v0/file?filename=/etc/fedora-release&certfp=04E42F1F081827DA539FBEB961FAC952929C5ADA&fields=fileId,content`
+  - `/api/v2/file?filename=/usr/sbin/dmidecode+-t+system&hostname=myhost.uio.no&fields=lastModified,content`  
+  - `/api/v2/file?filename=/etc/fedora-release&certfp=04E42F1F081827DA539FBEB961FAC952929C5ADA&fields=fileId,content`
 
 * Retrieve details for a specific version of a file (use the fileId parameter):  
-`/api/v0/file?fileId=1234&fields=hostname,filename,content`
+`/api/v2/file?fileId=1234&fields=hostname,filename,content`
 
 <details><summary>Example response data</summary>
 
@@ -71,8 +71,8 @@ Error codes: http 404 (Not Found) if no file fits the criteria.
 </details>
 
 ##### Retrieve just the contents, as text/plain (no JSON)
-- `/api/v0/file?fileId=41621&format=raw`
-- `/api/v0/file?hostname=bn.example.no&filename=/usr/bin/lscpu&format=raw`
+- `/api/v2/file?fileId=41621&format=raw`
+- `/api/v2/file?hostname=bn.example.no&filename=/usr/bin/lscpu&format=raw`
 
 <details><summary>Example response data</summary>
 
@@ -121,7 +121,7 @@ Error codes: http 404 (not found) if no host fits the criteria.
 
 ##### Examples
 - List the files on a host, and also some details:  
-`/api/v0/host/bottleneck.example.no?fields=files,lastseen,kernel`
+`/api/v2/host/bottleneck.example.no?fields=files,lastseen,kernel`
 
 <details><summary>Example response data (all fields included):</summary>
 
@@ -206,11 +206,11 @@ Jump to an offset in the result list (only makes sense if you also specify a sor
 
 ##### Examples
 - List all hosts with names that start with "mech":  
-`/api/v0/hostlist?fields=hostname&hostname=mech*`
+`/api/v2/hostlist?fields=hostname&hostname=mech*`
 - Get a list of the last 10 hosts that reported in:  
-`/api/v0/hostlist?fields=hostname,certfp,lastseen&sort=-lastseen&limit=10`
+`/api/v2/hostlist?fields=hostname,certfp,lastseen&sort=-lastseen&limit=10`
 - List all hosts that we haven't heard from in 3 hours:  
-`/api/v0/hostlist?fields=hostname,ipAddress,lastseen&lastseen>3h`
+`/api/v2/hostlist?fields=hostname,ipAddress,lastseen&lastseen>3h`
 
 <details><summary>Example response data:</summary>
 
@@ -230,7 +230,7 @@ Jump to an offset in the result list (only makes sense if you also specify a sor
 
 #### Group and count
 
-`/api/v0/hostlist?fields=os&count=1`
+`/api/v2/hostlist?fields=os&count=1`
 
 <details><summary>Example response data:</summary>
 
@@ -264,7 +264,7 @@ Available fields: `filename`, `fileID`, `content`, `ipAddress`, `hostname`, `las
 
 ##### Example
 
-- `/api/v0/search?q=Maipo&filename=/etc/redhat-release&fields=hostname,ipAddress,content`
+- `/api/v2/search?q=Maipo&filename=/etc/redhat-release&fields=hostname,ipAddress,content`
 
 <details><summary>Example response data for this search</summary>
 
@@ -302,7 +302,7 @@ Colon-separated lines of result, on the format hostname:filename:line
 
 ##### Example
 
-- `/api/v0/grep?q=wheel`
+- `/api/v2/grep?q=wheel`
 
 <details><summary>Example response data</summary>
 
@@ -324,7 +324,7 @@ Parameters: none
 
 ##### Example
 
-`/api/v0/status`
+`/api/v2/status`
 
 <details><summary>Example response data</summary>
 
