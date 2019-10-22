@@ -126,7 +126,7 @@ Error codes: http 404 (Not Found) if no file fits the criteria.
 Retrieve metadata and/or a file list for a given host machine.
 
 Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`,
-`kernel`, `vendor`, `model`, `serialNo`, `certfp`,
+`kernel`, `manufacturer`, `product`, `serialNo`, `certfp`,
 `clientVersion`, `files`, `support`
 
 Parameters: Append either the `hostname` or `certfp` to the url path
@@ -147,8 +147,8 @@ Error codes: http 404 (not found) if no host fits the criteria.
         "osEdition": "Workstation",
         "osFamily": "Linux",
         "kernel": "4.14.16-300.fc27.x86_64",
-        "vendor": "Dell Inc.",
-        "model": "OptiPlex 7010",
+        "manufacturer": "Dell Inc.",
+        "product": "OptiPlex 7010",
         "serialNo": "1YF2YF3",
         "certfp": "298376ACBDFCBAFDC589356864ABCDEF",
         "clientVersion": "0.2.0",
@@ -186,7 +186,7 @@ Error codes: http 404 (not found) if no host fits the criteria.
 Generate a list of hosts that fit certain criteria and specify which metadata fields you want in the list.
 
 Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`,
-`kernel`, `vendor`, `model`, `serialNo`, `certfp`,
+`kernel`, `manufacturer`, `product`, `serialNo`, `certfp`,
 `clientVersion`
 
 Parameters: Any from the "available fields" list.
@@ -199,7 +199,7 @@ Parameters: Any from the "available fields" list.
 
 Operators:
 - Equals: `hostname=myhost.mydomain.com`
-- Not equals: `vendor!=Dell*`
+- Not equals: `manufacturer!=Dell*`
 - Less/more: `kernel<4.14`  
 `hostname>a&hostname<b`
 
@@ -274,7 +274,7 @@ Parameters:
 - `filename`: Optional. Restrict the search to files with this name.
 - `fields`: A comma-separated list of which fields to return per hit.
 
-Available fields: `filename`, `fileID`, `content`, `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`, `kernel`, `vendor`, `model`, `serialNo`, `certfp`, `clientVersion` + any defined custom fields
+Available fields: `filename`, `fileID`, `content`, `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`, `kernel`, `manufacturer`, `product`, `serialNo`, `certfp`, `clientVersion` + any defined custom fields
 
 ##### Example
 
