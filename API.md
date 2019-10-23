@@ -127,7 +127,7 @@ Retrieve metadata and/or a file list for a given host machine.
 
 Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`,
 `kernel`, `manufacturer`, `product`, `serialNo`, `certfp`,
-`clientVersion`, `files`, `support`
+`clientVersion`, `files`, `support` + any defined custom fields
 
 Parameters: Append either the `hostname` or `certfp` to the url path
 
@@ -187,7 +187,7 @@ Generate a list of hosts that fit certain criteria and specify which metadata fi
 
 Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`,
 `kernel`, `manufacturer`, `product`, `serialNo`, `certfp`,
-`clientVersion`
+`clientVersion` + any defined custom fields
 
 Parameters: Any from the "available fields" list.
 
