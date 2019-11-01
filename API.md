@@ -181,6 +181,21 @@ Error codes: http 404 (not found) if no host fits the criteria.
 
 </details>
 
+##### Removing hosts
+To delete a host, use the [http delete](https://restfulapi.net/http-methods/#delete) method:  
+`DELETE /api/v2/host/hostname.example.com`  
+`DELETE /api/v2/host/5B13C90511EA751DB74932D3C23F2C0A63574ABE` _(certificate fingerprint)_  
+
+##### Modifying hosts
+To modify values for a host, use the [http patch](https://restfulapi.net/http-methods/#patch) method.
+The body should be form/urlencoded, not json.
+Currently, the API only supports setting the value of `overridehostname`, which is used to specify what the hostname should be, instead of letting the system determine it.
+```
+PATCH /api/v2/host/hostname.example.com
+
+overridehostname=newname.example.com
+```
+
 ### `hostlist`
 
 Generate a list of hosts that fit certain criteria and specify which metadata fields you want in the list.
