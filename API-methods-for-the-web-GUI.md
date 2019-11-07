@@ -8,6 +8,7 @@ Available fields: You don't need to specify return fields for this function
 
 Parameters:
 - `q`: Text phrase to search for
+- `filename`: Which file to search (leave empty to search all files)
 - `page`: Which page number you want from all the results (default: 1)
 - `hitsPerPage`: Page size, i.e. number of hits per page (default: 10)
 
@@ -23,6 +24,11 @@ Parameters:
         "numberOfHits": 3,
         "page": 1,
         "maxPage": 1,
+        "filenames": [
+            "/etc/redhat-release",
+            "/bin/uname -a",
+            "/usr/sbin/dmidecode -t system",
+        ],
         "hits": [
             {
                 "fileId": 123,
