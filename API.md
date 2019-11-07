@@ -49,7 +49,12 @@ Parameters: Either a `fileId` or a combination of `filename` and (`hostname` or 
 You can also add "format=raw" to retrieve just the file content (as text/plain),
 as opposed to a JSON data structure.
 
-Error codes: http 404 (Not Found) if no file fits the criteria.
+If you specify a filename but no host, you'll get a JSON list with this file from all hosts.
+
+_NB!_ If a file has been deleted from a host, and Nivlheim still has an old copy, this API will return it. I.e. if you don't specify `fileId` it will return the latest version of a file even if the file has since been deleted. You can ask for the `isDeleted` field, which will tell you if a file still exists on the host or has been deleted.
+
+##### Noteworthy http status codes
+- 404 (Not Found) if no file fits the criteria.
 
 ##### Examples
 * Retrieve details for the latest (newest) version of a file:  
@@ -131,7 +136,8 @@ Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFam
 
 Parameters: Append either the `hostname` or `certfp` to the url path
 
-Error codes: http 404 (not found) if no host fits the criteria.
+##### Noteworthy http status codes
+- 404 (not found) if no host fits the criteria.
 
 ##### Examples
 - List the files on a host, and also some details:  
