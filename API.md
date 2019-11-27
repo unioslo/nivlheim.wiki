@@ -36,6 +36,7 @@ curl -sSH "Authorization: APIKEY j3ZCWOzJA2vFmO6OhpdEIxYX3ZZR0FGi" \
 * [host](#host)
 * [hostlist](#hostlist)
 * [search](#search)
+* [msearch](#msearch)
 * [grep](#grep)
 * [status](#status)
 
@@ -311,6 +312,44 @@ Available fields: `filename`, `fileID`, `content`, `ipAddress`, `hostname`, `las
         },
         {
             "content": "Red Hat Enterprise Linux Server release 7.7 (Maipo)\n",
+            "hostname": "isolde.example.com",
+            "ipAddress": "150.160.170.180"
+        }
+    ]
+
+</details>
+
+##### Noteworthy http status codes
+* `503 Service Unavailable` - The API will return this status code if the server process has recently (re)started and is loading data into memory. In that case, clients should look at the returned http header `Retry-After` and delay this many seconds before trying again.
+
+### `msearch`
+
+Perform multiple searches for content and configure how to combine the results.
+Returns a list of the hosts that match.
+
+Parameters:
+- `q1`..`q<n>`: Text phrase to search for
+- `f1`..`f<n>`: Optional. Restrict the search to files with this name.
+- `op2`..`op<n>`: From stage 2 and onwards, specify how to combine the current result with the previous result. Supported operations are:
+  - `and` (intersection)
+  - `or` (union)
+  - `sub` (subtraction/difference)
+- `fields`: A comma-separated list of which fields to return per hit
+
+Available fields: `ipAddress`, `hostname`, `lastseen`, `os`, `osEdition`, `osFamily`, `kernel`, `manufacturer`, `product`, `serialNo`, `certfp`, `clientVersion` + any defined custom fields
+
+##### Example
+
+- `/api/v2/msearch?q1=Maipo&f1=/etc/redhat-release&q2=mysql&f2=/etc/group&op2=and&fields=hostname,ipAddress`
+
+<details><summary>Example response data for this search</summary>
+
+    [
+        {
+            "hostname": "tristan.example.com",
+            "ipAddress": "110.120.130.140"
+        },
+        {
             "hostname": "isolde.example.com",
             "ipAddress": "150.160.170.180"
         }
