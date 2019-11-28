@@ -330,7 +330,7 @@ Returns a list of the hosts that match.
 Parameters:
 - `q1`..`q<n>`: Text phrase to search for
 - `f1`..`f<n>`: Optional. Restrict the search to files with this name.
-- `op2`..`op<n>`: From stage 2 and onwards, specify how to combine the current result with the previous result. Supported operations are:
+- `op2`..`op<n>`: Operation. How the result from this stage should be combined with the previous result. Only needed from stage 2 and onwards. Supported operations are:
   - `and` (intersection)
   - `or` (union)
   - `sub` (subtraction/difference)
