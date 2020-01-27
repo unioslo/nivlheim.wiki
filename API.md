@@ -47,10 +47,14 @@ Retrieve file contents and metadata.
 Available fields: `fileId`, `filename`, `isCommand`, `lastModified`, `received`, `content`, `certfp`, `hostname`, `versions`, `isNewestVersion`, `isDeleted`
 
 Parameters: Either a `fileId` or a combination of `filename` and (`hostname` or `certfp`).
-You can also add "format=raw" to retrieve just the file content (as text/plain),
+- You can also add "format=raw" to retrieve just the file content (as text/plain),
 as opposed to a JSON data structure.
 
-If you specify a filename but no host, you'll get a JSON list with this file from all hosts.
+If you specify a filename but no host, you'll get a JSON list with this file from all hosts.  
+In that case, you can specify a relative value for `lastseen`:
+- `lastseen<2h` last seen less that 2 hours ago
+- `lastseen>5m` last seen more than 5 minutes ago  
+  s = seconds, m = minutes, h = hours, d = days
 
 _NB!_ If a file has been deleted from a host, and Nivlheim still has an old copy, this API will return it. I.e. if you don't specify `fileId` it will return the latest version of a file even if the file has since been deleted. You can ask for the `isDeleted` field, which will tell you if a file still exists on the host or has been deleted.
 
