@@ -28,7 +28,7 @@ Use "APIKEY" as the type, and your key as credentials.
 Here's an example, using curl:  
 ```
 curl -sSH "Authorization: APIKEY j3ZCWOzJA2vFmO6OhpdEIxYX3ZZR0FGi" \
-"https://nivlheim02.uio.no/api/v2/hostlist?fields=hostname"
+"https://nivlheim.uio.no/api/v2/hostlist?fields=hostname"
 ```
 
 ## API functions
